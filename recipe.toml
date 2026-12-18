@@ -16,7 +16,7 @@ dense_bits = 8
 block_dense_bits = 4
 
 [engine]
-tensorfold_src = "~/github/TensorFold"   # a checkout holding the sha (BobClawblaw/TensorFold); `build` adds a worktree
+tensorfold_src = "~/github/TensorFold"   # a checkout holding the sha (cantkow/TensorFold); `build` adds a worktree
 tensorfold_sha = "72a552ed09f5962379261e429552d83955cb37ad"   # the deepseek-v41-main branch's commit to build
 zig = "~/tools/zig-0.17.0/zig"
 zig_cpu = "native"                       # this Mac's M5 (the tensor-unit prompt kernels); apple_m1 for older chips

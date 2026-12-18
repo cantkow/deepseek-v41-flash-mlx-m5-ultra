@@ -5,7 +5,7 @@ DeepSeek-V4.1-Flash-1017 served on a single 256 GB Mac Studio (M5 Ultra) by Tens
 - **Context:** the full 1,048,576-token window.
 - **Features:** DSpark drafts, the prompt cache, images, tools and structured output.
 - **Checkpoint:** [`BobClawblaw/DeepSeek-V4.1-Flash-1017-TensorFold-e2e3-p4-h8`](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1017-TensorFold-e2e3-p4-h8), 418 GB.
-- **Engine:** the `deepseek-v41-main` branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold/tree/deepseek-v41-main), pinned at `72a552ed`.
+- **Engine:** the `deepseek-v41-main` branch of [cantkow/TensorFold](https://github.com/cantkow/TensorFold/tree/deepseek-v41-main), pinned at `72a552ed`.
 
 The engine is not part of upstream TensorFold. The DeepSeek family upstream is being coordinated on
 [ashhart/TensorFold#847](https://github.com/ashhart/TensorFold/issues/847).
@@ -13,7 +13,7 @@ The engine is not part of upstream TensorFold. The DeepSeek family upstream is b
 ## Results
 
 Measured on one M5 Ultra (80-core GPU, 256 GB), macOS 27.0.1. Speed comes from
-[recipe-harness](https://github.com/BobClawblaw/recipe-harness), target `deepseek-v41-m5`; its `stats/` has every run.
+[recipe-harness](https://recipes.c21r.com), target `deepseek-v41-m5`; its `stats/` has every run.
 
 > **Which checkpoint these numbers come from (corrected 2026-11-14).** The runs up to 2026-10-19 served the public
 > pack this README tells you to download. From 2026-10-20 on, the measuring Mac served a local modified checkpoint
@@ -224,7 +224,7 @@ Notes on these checks:
     the top token right at 8 of 8.
   - **A 268-token greedy reply:** the engine's tokens are FP64's top token at 252 of 268 positions; FP32's agree at 250.
   - Details are on [#847](https://github.com/ashhart/TensorFold/issues/847#issuecomment-6256853391).
-- **The harness quality suite:** the [GLM-5.3 recipe's](https://github.com/BobClawblaw/glm53-flash-exl3-2x-dgx-sparks)
+- **The harness quality suite:** the [GLM-5.3 recipe's](https://github.com/cantkow/glm53-flash-exl3-2x-dgx-sparks)
   suite through recipe-harness, served at 1M context, greedy.
   - **Thinking off:** run `20261023-021709-dsv41-quality-off`, engine `72a552ed` (int8 experts in prompt chunks). The
     bf16 runs on `8557236a` (the tiles), `bfad20ae` (the prompt-speed commit, row kernels) and `269f2447` are in the
@@ -255,7 +255,7 @@ Notes on the table:
   thinking-off runs of 2026-10-20 used the fixed grader from the start. Most of what is still marked wrong with
   thinking on is the same value written another way, plus four replies with no boxed answer. With thinking off it is
   mostly wrong values plus 12 with no boxed answer (20 on `8557236a`). The details are in
-  [recipe-harness's README](https://github.com/BobClawblaw/recipe-harness#reading-quality-scores-the-graders-limits).
+  [recipe-harness's README](https://recipes.c21r.com).
 - **Earlier thinking-off runs, all bf16:** on `8557236a` (the tiles, 2026-10-20) GSM8K 245/250, MATH-500 459/500,
   MGSM 219/240, MMLU 303/342, IFEval 132/150 loose and 125/150 strict, tools 58/60; on `bfad20ae` (row kernels,
   2026-10-20) GSM8K 246/250, MATH-500 462/500, MGSM 217/240, MMLU 306/342, IFEval 130/150 loose and 124/150 strict,
@@ -300,8 +300,8 @@ Notes on the table:
 ## Running it
 
 ```sh
-git clone https://github.com/BobClawblaw/deepseek-v41-flash-mlx-m5-ultra && cd deepseek-v41-flash-mlx-m5-ultra
-git clone -b deepseek-v41-main https://github.com/BobClawblaw/TensorFold ~/github/TensorFold
+git clone https://github.com/cantkow/deepseek-v41-flash-mlx-m5-ultra && cd deepseek-v41-flash-mlx-m5-ultra
+git clone -b deepseek-v41-main https://github.com/cantkow/TensorFold ~/github/TensorFold
 hf download BobClawblaw/DeepSeek-V4.1-Flash-1017-TensorFold-e2e3-p4-h8 \
     --local-dir ~/models/DeepSeek-V4.1-Flash-1017-TF-mix23-d8b4
 cp local.example.toml local.toml      # this Mac's overrides; edit paths and the port there
